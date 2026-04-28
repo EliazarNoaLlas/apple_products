@@ -138,7 +138,10 @@ sep(f"PERFIL DE CLUSTERS (k={best_k})")
 # Medias originales por cluster
 cluster_means_orig = df.groupby("cluster")[CLUST_VARS].mean()
 # Medias estandarizadas (para interpretar desviaciones)
-cluster_means_z = df.groupby("cluster")[CLUST_VARS].apply(lambda x: (x - x.mean()) / x.std() if x.std().sum()>0 else x*0)
+global_mean = df[CLUST_VARS].mean()
+global_std  = df[CLUST_VARS].std()
+
+cluster_means_z = (cluster_means_orig - global_mean) / global_std
 
 print("\n  📊 Medias de variables por cluster (valores originales):\n")
 print(cluster_means_orig.round(2).to_string())
